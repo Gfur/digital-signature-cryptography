@@ -1,0 +1,22 @@
+# Aplikasi Streamlit: hanya UI, seluruh logika dipanggil dari signature-core.
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "web"
+version = "0.1.0"
+description = "Antarmuka Streamlit untuk aplikasi tanda tangan digital dokumen .docx"
+requires-python = ">=3.12"
+dependencies = [
+    "signature-core",
+    "streamlit>=1.40",
+]
+
+# signature-core diambil dari workspace (bukan dari PyPI).
+[tool.uv.sources]
+signature-core = { workspace = true }
+
+# Hanya folder ui yang dikemas; app.py tetap dijalankan langsung oleh Streamlit.
+[tool.hatch.build.targets.wheel]
+packages = ["ui"]

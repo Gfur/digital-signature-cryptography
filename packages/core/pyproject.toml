@@ -1,0 +1,20 @@
+# Package core: semua logika kunci, hash, tanda tangan, .docx, dan QR.
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "signature-core"
+version = "0.1.0"
+description = "Library inti tanda tangan digital dokumen .docx"
+requires-python = ">=3.12"
+dependencies = [
+    "cryptography>=43",
+    "python-docx>=1.1",
+    "qrcode[pil]>=8",
+    "opencv-python-headless>=4.10",
+]
+
+# Hatchling mengemas seluruh isi folder src/signature_core.
+[tool.hatch.build.targets.wheel]
+packages = ["src/signature_core"]

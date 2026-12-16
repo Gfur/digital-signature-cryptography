@@ -1,0 +1,17 @@
+# Konfigurasi Streamlit dari root repo (dipakai saat menjalankan dari root).
+[server]
+# Aktifkan penyajian berkas statis di apps/web/static (CSS & font lokal).
+enableStaticServing = true
+
+[browser]
+# Jangan kirim statistik penggunaan ke Streamlit.
+gatherUsageStats = false
+
+[theme]
+# Tema terang "Risalah Hukum": kertas bond dingin, tinta, oxblood.
+base = "light"
+primaryColor = "#7B1E2B"
+backgroundColor = "#F2F2EE"
+secondaryBackgroundColor = "#FAFAF7"
+textColor = "#15181B"
+font = "sans serif"

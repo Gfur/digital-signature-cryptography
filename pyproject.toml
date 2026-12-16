@@ -1,0 +1,32 @@
+# Root monorepo: mendeklarasikan uv workspace berisi apps/* dan packages/*.
+[project]
+name = "digital-signature-cryptography"
+version = "0.1.0"
+description = "Aplikasi edukatif tanda tangan digital dokumen .docx (monorepo)"
+requires-python = ">=3.12"
+# Root bergantung pada kedua anggota workspace agar `uv sync` dari root
+# memasang aplikasi web beserta library intinya sekaligus.
+dependencies = ["signature-core", "web"]
+
+# Root hanyalah wadah workspace, bukan package yang di-install.
+[tool.uv]
+package = false
+
+# Dependensi anggota workspace diambil dari folder lokal, bukan PyPI.
+[tool.uv.sources]
+signature-core = { workspace = true }
+web = { workspace = true }
+
+# Daftar anggota workspace: aplikasi web dan library inti.
+[tool.uv.workspace]
+members = ["apps/*", "packages/*"]
+
+# Dependensi khusus pengembangan dipasang oleh `uv sync`.
+[dependency-groups]
+dev = [
+    "pytest>=8",
+]
+
+# Konfigurasi pytest: cari test di folder tests milik package core.
+[tool.pytest.ini_options]
+testpaths = ["packages/core/tests"]

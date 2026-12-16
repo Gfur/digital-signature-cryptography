@@ -1,0 +1,11 @@
+# Jangan ikut kirim venv lokal, cache, riwayat git, atau berkas tooling ke build context.
+.venv
+.git
+.gitignore
+.pytest_cache
+**/__pycache__
+**/*.pyc
+*.egg-info
+.impeccable
+.opencode
+.DS_Store

@@ -20,6 +20,8 @@ didistribusikan manual).
 ```
 digital-signature-cryptography/
 ├── pyproject.toml          # root: uv workspace (members: apps/*, packages/*)
+├── Dockerfile              # image aplikasi (python:3.12-slim + uv)
+├── compose.yaml            # jalankan dengan: docker compose up --build
 ├── apps/
 │   └── web/                # aplikasi Streamlit (UI saja, 3 halaman)
 │       ├── app.py          # entry point + navigasi sidebar
@@ -51,6 +53,21 @@ uv run streamlit run apps/web/app.py
 
 `uv sync` dari root memasang Python 3.12 (via `uv`), seluruh dependensi, aplikasi web, dan
 library inti. Lalu buka URL yang ditampilkan Streamlit (biasanya http://localhost:8501).
+
+### Menjalankan dengan Docker
+
+```bash
+# Opsi 1: Docker Compose
+docker compose up --build
+
+# Opsi 2: Docker langsung
+docker build -t digital-signature-cryptography .
+docker run --rm -p 8501:8501 digital-signature-cryptography
+```
+
+Buka http://localhost:8501. Image memakai `python:3.12-slim`, memasang dependensi dari
+`uv.lock` lewat `uv sync --frozen --no-dev`, dan menyertakan health check pada
+`/_stcore/health`. Berkas `Dockerfile`, `compose.yaml`, dan `.dockerignore` ada di root repo.
 
 ## Halaman Aplikasi
 

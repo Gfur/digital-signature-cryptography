@@ -1,0 +1,9 @@
+# Menjalankan aplikasi dengan satu perintah: docker compose up --build
+services:
+  web:
+    build: .
+    image: digital-signature-cryptography:latest
+    ports:
+      # Akses aplikasi di http://localhost:8501
+      - "8501:8501"
+    restart: unless-stopped

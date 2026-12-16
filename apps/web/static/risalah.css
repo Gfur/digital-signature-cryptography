@@ -104,6 +104,12 @@
   --rule: #C9CDD1;
   --rule-soft: #DDDFE0;
   --slate: #5B6470;
+  --red-line: #D9A5A1;
+  --green-line: #A9C7BA;
+  --amber-line: #DCC49B;
+  --rail-text: #D7D9D6;
+  --rail-muted: #A9AFB5;
+  --accent-soft: #F2C9CE;
   --font-serif: "Spectral", Georgia, "Times New Roman", serif;
   --font-sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "Spline Sans Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -211,7 +217,7 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
   padding: 13px 24px 13px 20px !important;
   border-left: 4px solid transparent;
   cursor: pointer;
-  color: var(--rail-text) !important;
+  color: var(--rail-text, #D7D9D6) !important;
   font-family: var(--font-sans);
   font-weight: 500;
   font-size: 14px;
@@ -222,21 +228,28 @@ html, body, .stApp, [data-testid="stAppViewContainer"] {
   content: "0" counter(nav);
   font-family: var(--font-mono);
   font-size: 11px;
-  color: #8F979E;
+  color: var(--rail-muted, #A9AFB5);
   margin-right: 12px;
   flex: none;
 }
 [data-testid="stSidebar"] label[data-testid="stRadioOption"] > div { display: block !important; }
 [data-testid="stSidebar"] label[data-testid="stRadioOption"] > div > div:first-child { display: none !important; }
-[data-testid="stSidebar"] label[data-testid="stRadioOption"] p { color: inherit !important; font-size: 14px !important; margin: 0 !important; }
+[data-testid="stSidebar"] label[data-testid="stRadioOption"] p {
+  color: var(--rail-text, #D7D9D6) !important;
+  font-size: 14px !important;
+  margin: 0 !important;
+}
 [data-testid="stSidebar"] label[data-testid="stRadioOption"]:hover { background: var(--ink-hover); }
+[data-testid="stSidebar"] label[data-testid="stRadioOption"]:hover p { color: #FFFFFF !important; }
 [data-testid="stSidebar"] [data-testid="stRadioGroup"] > div[data-selected="true"] label[data-testid="stRadioOption"],
 [data-testid="stSidebar"] label[data-testid="stRadioOption"][data-selected="true"] {
   background: var(--ox);
   color: #FFFFFF !important;
   border-left-color: #FFFFFF;
 }
-[data-testid="stSidebar"] label[data-testid="stRadioOption"][data-selected="true"]::before { color: var(--accent-soft); }
+[data-testid="stSidebar"] [data-testid="stRadioGroup"] > div[data-selected="true"] label[data-testid="stRadioOption"] p,
+[data-testid="stSidebar"] label[data-testid="stRadioOption"][data-selected="true"] p { color: #FFFFFF !important; }
+[data-testid="stSidebar"] label[data-testid="stRadioOption"][data-selected="true"]::before { color: var(--accent-soft, #F2C9CE); }
 .ds-rail-foot {
   margin-top: auto;
   padding: 28px 24px 22px;
